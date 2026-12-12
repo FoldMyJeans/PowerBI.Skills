@@ -1,0 +1,75 @@
+{
+  "name": "ABC Security Operations",
+  "accent": "#2B3A4A",
+  "tableAccent": "#2B3A4A",
+  "textClasses": {
+    "callout": { "fontSize": 20 }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "padding": [{ "top": 8, "right": 8, "bottom": 8, "left": 8 }],
+        "title": [{ "fontSize": 11 }],
+        "spacing": [{ "spaceBelowSubTitle": 4 }]
+      }
+    },
+    "page": {
+      "*": {
+        "outspace": [{ "color": { "solid": { "color": "#EEF1F4" } } }]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [{ "$id": "default", "fontSize": 20 }],
+        "accentBar": [
+          {
+            "$id": "default",
+            "show": true,
+            "position": "Left",
+            "width": 4,
+            "color": { "solid": { "color": "#2B3A4A" } }
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [{ "rowPadding": 1 }],
+        "columnHeaders": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#2B3A4A" } }
+          }
+        ],
+        "values": [{ "fontSize": 9 }]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "grid": [{ "rowPadding": 1 }],
+        "columnHeaders": [
+          {
+            "fontColor": { "solid": { "color": "#FFFFFF" } },
+            "backColor": { "solid": { "color": "#2B3A4A" } }
+          }
+        ],
+        "rowHeaders": [{ "fontSize": 9 }],
+        "values": [{ "fontSize": 9 }]
+      }
+    },
+    "pageNavigator": {
+      "*": {
+        "text": [{ "$id": "selected", "fontColor": { "solid": { "color": "#2B3A4A" } } }],
+        "fill": [{ "$id": "selected", "fillColor": { "solid": { "color": "#E4E9EE" } } }],
+        "accentBar": [{ "$id": "selected", "color": { "solid": { "color": "#2B3A4A" } } }]
+      }
+    },
+    "actionButton": {
+      "*": {
+        "text": [{ "$id": "default", "fontColor": { "solid": { "color": "#2B3A4A" } } }],
+        "fill": [{ "$id": "hover", "fillColor": { "solid": { "color": "#E4E9EE" } } }],
+        "icon": [{ "$id": "default", "lineColor": { "solid": { "color": "#2B3A4A" } } }]
+      }
+    }
+  }
+}

@@ -44,6 +44,8 @@ creative page with charts inside tables or custom visuals, a routine operational
    Browse for themes): Okabe-Ito colorblind safe palette, Segoe UI, a blue to orange diverging
    scale with no red to green. Check the report's base theme first, Fluent 2 or Classic changes
    what every visual inherits. See `references/color-and-theme.md`.
+   For a set of reports with two audiences (executive and operations) that should share one look,
+   use the theme family in `references/theme-family.md` instead.
 3. Layout. Keep the report's page size (Fluent 2 starts at 1920x1080, older reports 1280x720),
    an 8 pixel grid, about six to eight visuals. Answer on top, the "why" charts below, detail
    last. See `references/layout-and-charts.md`.
@@ -110,6 +112,12 @@ records which ones the owner wants where.
 - `references/color-and-theme.md`: theme JSON slot by slot, the base theme, applying and
   validating the default theme, color rules, fonts.
 - `references/house-default-theme.json`: the default theme for a report with no look of its own.
+- `references/theme-family.md`: one base theme plus an executive and a security operations
+  overlay, built into two importable themes by `scripts/build_theme_family.py`, which also checks
+  a folder of reports for drift.
+- `references/theme-family-base.json`, `references/theme-family-executive.overlay.json`,
+  `references/theme-family-security.overlay.json`: the family sources. `references/theme-family-executive.json`
+  and `references/theme-family-security.json`: the generated themes to import.
 - `references/slicers-and-navigation.md`: slicer types, sync and Clear all, buttons and
   bookmarks, field parameters, drill through, the filter pane.
 - `references/tables-and-matrix.md`: table vs matrix, layouts and subtotals, column width,

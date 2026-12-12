@@ -1,0 +1,29 @@
+{
+  "name": "ABC Executive",
+  "textClasses": {
+    "callout": { "fontSize": 28 }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "padding": [{ "top": 16, "right": 16, "bottom": 16, "left": 16 }],
+        "title": [{ "fontSize": 13 }],
+        "spacing": [{ "spaceBelowSubTitle": 12 }]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "value": [{ "$id": "default", "fontSize": 28 }],
+        "accentBar": [
+          {
+            "$id": "default",
+            "show": true,
+            "position": "Left",
+            "width": 4,
+            "color": { "solid": { "color": "#0072B2" } }
+          }
+        ]
+      }
+    }
+  }
+}
