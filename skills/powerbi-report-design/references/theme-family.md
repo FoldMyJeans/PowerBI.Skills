@@ -60,8 +60,14 @@ means something drifted.
 
 It prints each report's base theme too. The same custom theme draws differently on Fluent 2 and
 on a Classic base (see `color-and-theme.md`), so two reports on the same member but different base
-themes will still not match. Moving a report to Fluent 2 is a redesign of that report, not a theme
-swap, so plan it as its own change.
+themes will still not match. To move a report to Fluent 2, copy the base theme file and the
+`baseTheme` entry from a report already on it, then strip and apply as usual. Expect chart and card
+defaults to shift, so open every page before publishing: on a report with mostly tables and
+charts this was a clean swap, on one with hand-tuned visuals it can turn into a redesign.
+
+Both members style the new card (`cardVisual`) and the older `card` visual. The strip script
+removes per-card label sizes from the older card, so the member sets them (value 20, label 10 in
+security) or the number comes out tiny and the label huge.
 
 ## Rolling a family out
 
