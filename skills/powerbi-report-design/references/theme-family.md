@@ -15,10 +15,14 @@ filter pane. What tells two audiences apart is density and one accent. So the fa
   vermillion with no true red, Segoe UI, the neutral greys, rounded 8 pixel containers with a
   1 pixel border and no shadow, the filter pane, tables, slicers, page navigator and buttons.
 - `theme-family-executive.overlay.json`: more air. 16 pixel padding, a larger title and headline
-  number, a blue accent bar on cards. For pages read in a few seconds by someone deciding.
+  number, plain white cards with a thin grey outline. For pages read in a few seconds by someone
+  deciding.
 - `theme-family-security.overlay.json`: more density and a dark slate accent. 8 pixel padding,
-  tighter table rows with slate column headers, a smaller headline number, slate on the selected
-  page tab and buttons. For pages scanned by the people who act on the detail.
+  tighter table rows with slate column headers, dark slate cards with a white number, slate on the
+  selected page tab and buttons. For pages scanned by the people who act on the detail.
+
+No accent stripe down the side of a card in either member. The owner rejected it as a generic,
+machine made look, and chose a plain frame for executive and a dark tile for security.
 
 An overlay holds only what differs from the base. Add a third member by adding a third overlay.
 

@@ -521,7 +521,7 @@
             "show": true,
             "fillColor": {
               "solid": {
-                "color": "#FFFFFF"
+                "color": "#2B3A4A"
               }
             },
             "transparency": 0
@@ -530,7 +530,7 @@
         "outline": [
           {
             "$id": "default",
-            "show": true,
+            "show": false,
             "lineColor": {
               "solid": {
                 "color": "#E0E0E0"
@@ -542,14 +542,7 @@
         "accentBar": [
           {
             "$id": "default",
-            "show": true,
-            "position": "Left",
-            "width": 4,
-            "color": {
-              "solid": {
-                "color": "#2B3A4A"
-              }
-            }
+            "show": false
           }
         ],
         "label": [
@@ -561,7 +554,7 @@
             "fontSize": 10,
             "fontColor": {
               "solid": {
-                "color": "#616161"
+                "color": "#C9D2DB"
               }
             },
             "horizontalAlignment": "left"
@@ -574,7 +567,7 @@
             "fontSize": 20,
             "fontColor": {
               "solid": {
-                "color": "#242424"
+                "color": "#FFFFFF"
               }
             },
             "horizontalAlignment": "left"
@@ -593,7 +586,7 @@
             "titleFontSize": 9,
             "titleFontColor": {
               "solid": {
-                "color": "#616161"
+                "color": "#C9D2DB"
               }
             }
           }
@@ -605,7 +598,7 @@
             "valueFontSize": 9,
             "valueFontColor": {
               "solid": {
-                "color": "#242424"
+                "color": "#FFFFFF"
               }
             }
           }

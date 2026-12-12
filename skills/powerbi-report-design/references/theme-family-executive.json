@@ -542,14 +542,7 @@
         "accentBar": [
           {
             "$id": "default",
-            "show": true,
-            "position": "Left",
-            "width": 4,
-            "color": {
-              "solid": {
-                "color": "#0072B2"
-              }
-            }
+            "show": false
           }
         ],
         "label": [

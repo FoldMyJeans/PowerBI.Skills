@@ -3,72 +3,240 @@
   "accent": "#2B3A4A",
   "tableAccent": "#2B3A4A",
   "textClasses": {
-    "callout": { "fontSize": 20 }
+    "callout": {
+      "fontSize": 20
+    }
   },
   "visualStyles": {
     "*": {
       "*": {
-        "padding": [{ "top": 8, "right": 8, "bottom": 8, "left": 8 }],
-        "title": [{ "fontSize": 11 }],
-        "spacing": [{ "spaceBelowSubTitle": 4 }]
+        "padding": [
+          {
+            "top": 8,
+            "right": 8,
+            "bottom": 8,
+            "left": 8
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 11
+          }
+        ],
+        "spacing": [
+          {
+            "spaceBelowSubTitle": 4
+          }
+        ]
       }
     },
     "page": {
       "*": {
-        "outspace": [{ "color": { "solid": { "color": "#EEF1F4" } } }]
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EEF1F4"
+              }
+            }
+          }
+        ]
       }
     },
     "cardVisual": {
       "*": {
-        "value": [{ "$id": "default", "fontSize": 20 }],
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 20,
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ],
         "accentBar": [
           {
             "$id": "default",
-            "show": true,
-            "position": "Left",
-            "width": 4,
-            "color": { "solid": { "color": "#2B3A4A" } }
+            "show": false
+          }
+        ],
+        "fillCustom": [
+          {
+            "$id": "default",
+            "fillColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ],
+        "outline": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "label": [
+          {
+            "$id": "default",
+            "fontColor": {
+              "solid": {
+                "color": "#C9D2DB"
+              }
+            }
+          }
+        ],
+        "referenceLabelTitle": [
+          {
+            "$id": "default",
+            "titleFontColor": {
+              "solid": {
+                "color": "#C9D2DB"
+              }
+            }
+          }
+        ],
+        "referenceLabelValue": [
+          {
+            "$id": "default",
+            "valueFontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
           }
         ]
       }
     },
     "tableEx": {
       "*": {
-        "grid": [{ "rowPadding": 1 }],
-        "columnHeaders": [
+        "grid": [
           {
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
-            "backColor": { "solid": { "color": "#2B3A4A" } }
+            "rowPadding": 1
           }
         ],
-        "values": [{ "fontSize": 9 }]
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 9
+          }
+        ]
       }
     },
     "pivotTable": {
       "*": {
-        "grid": [{ "rowPadding": 1 }],
-        "columnHeaders": [
+        "grid": [
           {
-            "fontColor": { "solid": { "color": "#FFFFFF" } },
-            "backColor": { "solid": { "color": "#2B3A4A" } }
+            "rowPadding": 1
           }
         ],
-        "rowHeaders": [{ "fontSize": 9 }],
-        "values": [{ "fontSize": 9 }]
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontSize": 9
+          }
+        ],
+        "values": [
+          {
+            "fontSize": 9
+          }
+        ]
       }
     },
     "pageNavigator": {
       "*": {
-        "text": [{ "$id": "selected", "fontColor": { "solid": { "color": "#2B3A4A" } } }],
-        "fill": [{ "$id": "selected", "fillColor": { "solid": { "color": "#E4E9EE" } } }],
-        "accentBar": [{ "$id": "selected", "color": { "solid": { "color": "#2B3A4A" } } }]
+        "text": [
+          {
+            "$id": "selected",
+            "fontColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ],
+        "fill": [
+          {
+            "$id": "selected",
+            "fillColor": {
+              "solid": {
+                "color": "#E4E9EE"
+              }
+            }
+          }
+        ],
+        "accentBar": [
+          {
+            "$id": "selected",
+            "color": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ]
       }
     },
     "actionButton": {
       "*": {
-        "text": [{ "$id": "default", "fontColor": { "solid": { "color": "#2B3A4A" } } }],
-        "fill": [{ "$id": "hover", "fillColor": { "solid": { "color": "#E4E9EE" } } }],
-        "icon": [{ "$id": "default", "lineColor": { "solid": { "color": "#2B3A4A" } } }]
+        "text": [
+          {
+            "$id": "default",
+            "fontColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ],
+        "fill": [
+          {
+            "$id": "hover",
+            "fillColor": {
+              "solid": {
+                "color": "#E4E9EE"
+              }
+            }
+          }
+        ],
+        "icon": [
+          {
+            "$id": "default",
+            "lineColor": {
+              "solid": {
+                "color": "#2B3A4A"
+              }
+            }
+          }
+        ]
       }
     }
   }
