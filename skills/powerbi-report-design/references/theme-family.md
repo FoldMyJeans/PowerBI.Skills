@@ -61,12 +61,28 @@ swap, so plan it as its own change.
 
 ## Rolling a family out
 
-- One report per change. Swap the theme and change nothing else, so a visual that moves can only
-  have moved because of the theme.
-- Start with one report from each member, check it in Desktop and the Service, then the rest.
-- A visual that hardcodes a title style or a color in its own `visual.json` will not follow the
-  theme. Find those first (the decoration anti-pattern in `color-and-theme.md`) or the swap looks
-  half done.
+A theme only reaches what a `visual.json` does not set itself. A report built before the family
+usually sets its own borders, title bands and font sizes on most visuals (the decoration
+anti-pattern in `color-and-theme.md`). Swapping the theme alone then changes almost nothing, so
+each report goes through three steps with Desktop closed:
+
+```powershell
+python scripts/strip_visual_styles.py "<path>\Report.Report"            # dry run, read the list
+python scripts/strip_visual_styles.py "<path>\Report.Report" --write
+python scripts/build_theme_family.py apply security "<path>\Report.Report" "Your theme name"
+```
+
+The strip removes literal fonts, sizes, colors, borders, backgrounds and padding. It keeps title
+text, series colors, anything bound to a measure, anything scoped to one series or column, and a
+card's value font size. That last one is sized to its box (a 40 point hero number, a 9 point
+caption card), and stripping it shrank a hero number to the theme's 20 and blew a caption card up
+until its text was cut off.
+
+- One report per change, nothing else in it, so a visual that moves can only have moved because
+  of the theme.
+- Copy the report folder somewhere outside the project first, then diff positions, queries and
+  title text against the copy after the strip. They must be identical.
+- Open every page in Desktop before publishing. A page the script reads fine can still draw wrong.
 - A hand tuned layout keeps its positions. The theme changes style, not geometry.
 
 ## Choosing the member for a report

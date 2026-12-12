@@ -11,9 +11,15 @@ Usage:
     python build_theme_family.py build
         Writes every theme-family-<member>.json from base + overlay.
 
+    python build_theme_family.py apply <member> <Report folder> [theme name]
+        Copies the generated member into the report's RegisteredResources, points
+        report.json at it and drops the custom theme it replaces. Close Desktop first.
+        The optional name replaces the placeholder name shown in Desktop's theme list.
+
     python build_theme_family.py check <folder>
         Finds every *.Report folder under <folder> and reports which family member its custom
-        theme matches, or DRIFT if it matches none. Also prints each report's base theme,
+        theme matches, or DRIFT if it matches none. The theme name is ignored, so a report
+        can carry its own name for the member. Also prints each report's base theme,
         because the same theme JSON draws differently on Fluent 2 and Classic bases.
         Exits 1 when the generated files are stale or any report drifts.
 
@@ -70,6 +76,45 @@ def dump(theme):
     return json.dumps(theme, indent=2, ensure_ascii=False) + "\n"
 
 
+def same(a, b):
+    strip = lambda t: {k: v for k, v in (t or {}).items() if k != "name"}
+    return a is not None and strip(a) == strip(b)
+
+
+def apply(member, report, name=None):
+    report = Path(report)
+    theme = dict(load(REFS / f"theme-family-{member}.json"))
+    if name:
+        theme["name"] = name
+    file_name = f"ThemeFamily_{member}.json"
+    resources = report / "StaticResources" / "RegisteredResources"
+    resources.mkdir(parents=True, exist_ok=True)
+    (resources / file_name).write_text(dump(theme), encoding="utf-8", newline="\n")
+
+    report_json = report / "definition" / "report.json"
+    raw = report_json.read_bytes()
+    d = json.loads(raw.decode("utf-8-sig"))
+    themes = d["themeCollection"]
+    old = themes.get("customTheme", {}).get("name")
+    themes["customTheme"] = {
+        "name": file_name,
+        "reportVersionAtImport": themes["baseTheme"]["reportVersionAtImport"],
+        "type": "RegisteredResources",
+    }
+    packages = d.setdefault("resourcePackages", [])
+    package = next((p for p in packages if p["name"] == "RegisteredResources"), None)
+    if package is None:
+        package = {"name": "RegisteredResources", "type": "RegisteredResources", "items": []}
+        packages.append(package)
+    package["items"] = [i for i in package["items"] if i["name"] not in (old, file_name)]
+    package["items"].append({"name": file_name, "path": file_name, "type": "CustomTheme"})
+    if old and old != file_name and (resources / old).exists():
+        (resources / old).unlink()
+    encoding = "utf-8-sig" if raw.startswith(b"\xef\xbb\xbf") else "utf-8"
+    report_json.write_text(json.dumps(d, indent=2) + "\n", encoding=encoding)
+    print(f"applied {member} as {file_name}, replaced {old or 'no custom theme'}")
+
+
 def build():
     for member, target, theme in members():
         target.write_text(dump(theme), encoding="utf-8", newline="\n")
@@ -81,7 +126,7 @@ def check(folder):
     family = {}
     for member, target, theme in members():
         family[member] = theme
-        if not target.exists() or load(target) != theme:
+        if not target.exists() or not same(load(target), theme):
             print(f"STALE  {target.name} differs from base + overlay, run: build")
             failed = True
 
@@ -100,7 +145,7 @@ def check(folder):
         else:
             path = report / "StaticResources" / "RegisteredResources" / custom["name"]
             used = load(path) if path.exists() else None
-            hit = next((m for m, t in family.items() if t == used), None)
+            hit = next((m for m, t in family.items() if same(used, t)), None)
             if hit:
                 status = f"ok     {hit}"
             else:
@@ -113,6 +158,8 @@ def check(folder):
 if __name__ == "__main__":
     if len(sys.argv) >= 2 and sys.argv[1] == "build":
         build()
+    elif len(sys.argv) in (4, 5) and sys.argv[1] == "apply":
+        apply(*sys.argv[2:])
     elif len(sys.argv) == 3 and sys.argv[1] == "check":
         sys.exit(check(sys.argv[2]))
     else:

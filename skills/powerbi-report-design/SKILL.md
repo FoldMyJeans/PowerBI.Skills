@@ -114,7 +114,8 @@ records which ones the owner wants where.
 - `references/house-default-theme.json`: the default theme for a report with no look of its own.
 - `references/theme-family.md`: one base theme plus an executive and a security operations
   overlay, built into two importable themes by `scripts/build_theme_family.py`, which also checks
-  a folder of reports for drift.
+  a folder of reports for drift, and `scripts/strip_visual_styles.py`, which clears per visual
+  styling so the theme takes over.
 - `references/theme-family-base.json`, `references/theme-family-executive.overlay.json`,
   `references/theme-family-security.overlay.json`: the family sources. `references/theme-family-executive.json`
   and `references/theme-family-security.json`: the generated themes to import.
