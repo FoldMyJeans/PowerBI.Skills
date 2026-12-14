@@ -4,7 +4,7 @@ A theme only reaches what a visual.json does not set itself. This script deletes
 style settings (fonts, sizes, colors, borders, backgrounds, padding) from every visual.json under
 a *.Report folder and keeps everything that carries meaning:
 
-    kept     title and subtitle text and show, slicer header text, chart series colors
+    kept     textboxes, images, shapes and buttons as they are, title and subtitle text and show, slicer header text, chart series colors
              (dataPoint), axis and legend show and position, alignment, column widths,
              anything bound to a measure (conditional color), anything scoped to one series
              or column by a selector, textboxes' own text runs, and a card's value font size,
@@ -16,6 +16,9 @@ a *.Report folder and keeps everything that carries meaning:
 Usage:
     python strip_visual_styles.py <Report folder>            dry run, lists what would go
     python strip_visual_styles.py <Report folder> --write    writes the files
+    add --keep-sizes   to keep every font size, row padding and container padding, so only
+                       colors, font families, borders and backgrounds go. Use it on a report
+                       whose text is sized to small boxes, so readability cannot drop.
     add --keep-types listSlicer,card   to leave those visual types untouched, for a report
                                        whose small slicers or label cards are tuned to their box
 
@@ -39,6 +42,8 @@ DROP_OBJECTS = {"outline"}           # card outline, the theme draws the card fr
 KEEP_OBJECTS = {"dataPoint", "general", "data", "selection", "paragraphs"}
 SKIP_VISUALS = {"textbox", "image", "shape", "basicShape", "actionButton"}
 KEEP_KEYS = {("cardVisual", "value"): {"fontSize"}}
+SIZE_KEYS = {"fontSize", "textSize", "titleFontSize", "rowPadding", "titleWrap"}
+KEEP_SIZES = False                   # set by --keep-sizes
 
 
 def is_bound(value):
@@ -56,6 +61,8 @@ def strip_entries(entries, removed, where, keep=frozenset()):
             continue
         props = entry.get("properties", {})
         for key in list(props):
+            if KEEP_SIZES and key in SIZE_KEYS:
+                continue
             if key in STYLE_KEYS and key not in keep and not is_bound(props[key]):
                 removed.append(f"{where}.{key}")
                 del props[key]
@@ -67,17 +74,17 @@ def strip_entries(entries, removed, where, keep=frozenset()):
 
 
 def strip_visual(visual, removed):
+    if visual.get("visualType") in SKIP_VISUALS:
+        return                        # a framed textbox or shape is drawn on purpose
     container = visual.get("visualContainerObjects", {})
     for key in list(container):
-        if key in DROP_CONTAINER:
+        if key in DROP_CONTAINER and not (KEEP_SIZES and key == "padding"):
             removed.append(f"container.{key}")
             del container[key]
         else:
             container[key] = strip_entries(container[key], removed, f"container.{key}")
             if not container[key]:
                 del container[key]
-    if visual.get("visualType") in SKIP_VISUALS:
-        return
     objects = visual.get("objects", {})
     for key in list(objects):
         if key in KEEP_OBJECTS:
@@ -114,6 +121,9 @@ def main(report, write, keep_types=frozenset()):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if "--keep-sizes" in args:
+        args.remove("--keep-sizes")
+        KEEP_SIZES = True
     keep_types = set()
     if "--keep-types" in args:
         i = args.index("--keep-types")

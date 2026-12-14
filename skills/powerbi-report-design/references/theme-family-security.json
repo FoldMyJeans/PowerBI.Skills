@@ -460,6 +460,11 @@
           {
             "selectAllCheckboxEnabled": true
           }
+        ],
+        "slider": [
+          {
+            "show": false
+          }
         ]
       }
     },

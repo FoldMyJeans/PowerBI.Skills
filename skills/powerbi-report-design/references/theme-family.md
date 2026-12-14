@@ -107,6 +107,22 @@ Pick by who reads it and what they do next, not by the subject.
 A security subject can still be executive. A security rollup for leadership is an executive
 report, and a training completion list worked by an admin is an operations one.
 
+## Readability comes first
+
+A restyle must never make a report harder to read or use. If a page gets worse, fix it or leave
+that report on its old look.
+
+- Strip with `--keep-sizes` by default. It keeps every font size, row padding and container
+  padding, so only colors, font families, borders and backgrounds change. Removing sizes that a
+  report tuned to small boxes squashes button slicers and cuts off card labels.
+- Leave a visual type whole with `--keep-types` when its own look already matches the member, for
+  example `--keep-types cardVisual` on a report whose cards already have a plain grey frame.
+- Textboxes, images, shapes and buttons are never stripped: a framed text box is drawn on
+  purpose.
+- Compare every page before and after at full size, on a scratch copy first. Look for wrapped
+  column headers, labels ending in "...", clipped slicer buttons, new scrollbars, and controls
+  that appeared or vanished (a date slicer's slider, for one).
+
 ## When to leave a report on the base
 
 The executive member adds air: 16 pixel padding and larger titles and card numbers. That suits a

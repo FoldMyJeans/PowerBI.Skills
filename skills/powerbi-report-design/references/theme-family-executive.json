@@ -75,7 +75,7 @@
           {
             "show": true,
             "fontFamily": "Segoe UI Semibold",
-            "fontSize": 13,
+            "fontSize": 12,
             "bold": false,
             "fontColor": {
               "solid": {
@@ -109,7 +109,7 @@
           {
             "customizeSpacing": true,
             "verticalSpacing": 2,
-            "spaceBelowSubTitle": 12
+            "spaceBelowSubTitle": 8
           }
         ],
         "background": [
@@ -142,10 +142,10 @@
         ],
         "padding": [
           {
-            "top": 16,
-            "right": 16,
-            "bottom": 16,
-            "left": 16
+            "top": 12,
+            "right": 12,
+            "bottom": 12,
+            "left": 12
           }
         ],
         "visualHeader": [
@@ -459,6 +459,11 @@
         "selection": [
           {
             "selectAllCheckboxEnabled": true
+          }
+        ],
+        "slider": [
+          {
+            "show": false
           }
         ]
       }
