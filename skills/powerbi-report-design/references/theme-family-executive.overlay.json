@@ -1,0 +1,26 @@
+{
+  "name": "ABC Executive",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28
+    }
+  },
+  "visualStyles": {
+    "cardVisual": {
+      "*": {
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 28
+          }
+        ],
+        "accentBar": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}
