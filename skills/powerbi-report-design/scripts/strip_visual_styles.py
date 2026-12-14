@@ -16,6 +16,8 @@ a *.Report folder and keeps everything that carries meaning:
 Usage:
     python strip_visual_styles.py <Report folder>            dry run, lists what would go
     python strip_visual_styles.py <Report folder> --write    writes the files
+    add --keep-types listSlicer,card   to leave those visual types untouched, for a report
+                                       whose small slicers or label cards are tuned to their box
 
 Close Desktop first. Run it, apply the theme, then open the report and compare every page.
 Positions and sizes are never touched.
@@ -90,7 +92,7 @@ def strip_visual(visual, removed):
             del objects[key]
 
 
-def main(report, write):
+def main(report, write, keep_types=frozenset()):
     files = sorted(Path(report).glob("definition/pages/*/visuals/*/visual.json"))
     if not files:
         sys.exit(f"no visual.json files under {report}")
@@ -99,7 +101,7 @@ def main(report, write):
         raw = f.read_bytes()
         d = json.loads(raw.decode("utf-8-sig"))
         removed = []
-        if "visual" in d:
+        if "visual" in d and d["visual"].get("visualType") not in keep_types:
             strip_visual(d["visual"], removed)
         if removed:
             total += len(removed)
@@ -111,7 +113,15 @@ def main(report, write):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3) or (len(sys.argv) == 3 and sys.argv[2] != "--write"):
+    args = sys.argv[1:]
+    keep_types = set()
+    if "--keep-types" in args:
+        i = args.index("--keep-types")
+        if i + 1 >= len(args):
+            sys.exit("--keep-types needs a comma separated list of visual types")
+        keep_types = {t.strip() for t in args[i + 1].split(",") if t.strip()}
+        del args[i:i + 2]
+    if len(args) not in (1, 2) or (len(args) == 2 and args[1] != "--write"):
         print(__doc__)
         sys.exit(2)
-    main(sys.argv[1], len(sys.argv) == 3)
+    main(args[0], len(args) == 2, frozenset(keep_types))

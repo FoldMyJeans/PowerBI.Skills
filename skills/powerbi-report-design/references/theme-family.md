@@ -106,3 +106,18 @@ Pick by who reads it and what they do next, not by the subject.
 
 A security subject can still be executive. A security rollup for leadership is an executive
 report, and a training completion list worked by an admin is an operations one.
+
+## When to leave a report on the base
+
+The executive member adds air: 16 pixel padding and larger titles and card numbers. That suits a
+page with a few large visuals. On a dense page tuned to its boxes (small top-N tables, 9 point
+rows, list slicers about 100 by 56 pixels, 22 pixel nav buttons) the extra padding wraps column
+headers and pushes rows behind scrollbars. Such a report is better left on the base theme. The
+base is already the family's colors, fonts and plain card frame, so the report still matches.
+
+Check first: if `check` shows the report's theme equals the base, compare one dense page before
+and after on a scratch copy before rolling the member out. If the page gets worse, keep the base.
+
+When a report does take a member but some visuals are tuned to a small box, leave those types
+untouched with `--keep-types`, for example `--keep-types listSlicer,textSlicer,card`. The script
+then skips those visuals entirely, container settings included.
