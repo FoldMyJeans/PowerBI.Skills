@@ -122,6 +122,11 @@ that report on its old look.
 - Compare every page before and after at full size, on a scratch copy first. Look for wrapped
   column headers, labels ending in "...", clipped slicer buttons, new scrollbars, and controls
   that appeared or vanished (a date slicer's slider, for one).
+- Moving a report to Fluent 2 changes defaults the old theme never set: tables went from 8 to
+  9 point and small top-N tables cut off their last column. Set those tables back to the old
+  size on the report itself rather than in the family theme.
+- The base hides automatic subtitles ("Total Inbound by MonthYear"). A visual that sets its own
+  subtitle text keeps it, as long as it also sets show.
 
 ## When to leave a report on the base
 

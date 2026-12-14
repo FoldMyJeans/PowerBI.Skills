@@ -88,7 +88,7 @@
         ],
         "subTitle": [
           {
-            "show": true,
+            "show": false,
             "fontFamily": "Segoe UI",
             "fontSize": 9,
             "fontColor": {
