@@ -7,10 +7,10 @@ description: >-
   license line, what runs on Pro versus what needs Premium or Fabric. Use whenever the user
   wants to edit the model files directly, open a pbip or TMDL folder, run the Best Practice
   Analyzer, check model size, find unused measures or columns, connect an external tool over
-  XMLA, tidy a tangled model view, or asks what needs Premium. Trigger on phrases like "pbip",
+  XMLA, tidy a tangled model view, or asks what needs Premium. Trigger on "pbip",
   "TMDL", "edit the model files", "model view", "arrange the model diagram", "diagramLayout", "Tabular Editor", "DAX Studio", "VertiPaq Analyzer", "Bravo", "Measure Killer",
   "Best Practice Analyzer", "model size", "external tools", "XMLA", "what needs Premium",
-  "licensing", "Desktop Bridge", "modeling MCP", "verify the edit". Assumes Power BI Pro only, no
+  "licensing", "app audience", "direct access", "Desktop Bridge", "modeling MCP", "verify the edit". Pro only, no
   Fabric or Premium.
 ---
 
@@ -28,6 +28,8 @@ license facts live in `references/pro-vs-premium-facts.md`.
 - Run the Best Practice Analyzer, check model size, or find unused measures and columns.
 - Untangle the model view so the relationships can be read and reviewed.
 - Know what is Pro versus Premium versus Fabric, or whether an XMLA tool edit will work.
+- Share reports through a workspace app: audiences, removing direct access and share links,
+  and model permissions.
 - Check an agent's edit: conformance validation, reload and screenshot through the Desktop Bridge,
   and the expected numbers asserted with DAX.
 
@@ -92,6 +94,8 @@ can edit a published Pro model, with no undo, and the next republish overwrites 
   date/time off in a model that already has it.
 - `references/offscreen-render.md`: rendering pages, refreshing over TMSL and saving with no window on
   the person's monitors, plus the UI Automation steps for opening a slicer in a picture.
+- `references/app-audiences-and-sharing.md`: the ways a viewer gets in, an app only setup,
+  removing direct access without breaking the app, and the audience editor that looks empty.
 - `references/licensing-cheatsheet.md`: the short Pro versus Premium versus Fabric table.
 - `references/pro-vs-premium-facts.md`: the license facts, web modeling on Pro, and the Microsoft
   sources. Owner of every Pro limit in the skills.
