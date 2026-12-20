@@ -13,7 +13,7 @@ description: >-
 
 # Power BI custom visuals
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Build a visual as a TypeScript project, package it, and embed it in a PBIP so the report opens
 complete with nothing to import. A custom visual is code somebody has to maintain, so choose it
@@ -27,7 +27,9 @@ between two states. Choosing a chart at all is `powerbi-report-design`. An SVG d
 
 Check the current release before building a missing chart type. 2026 added a native Gantt chart
 (`ganttChart`, preview behind a Preview features switch, October), a donut centre value (August), and
-series colour fx on line charts with a legend (July).
+series colour fx on line charts with a legend (July). R and Python visuals, R powered custom
+visuals included, stop rendering in the Service in May 2027, so a custom visual or Deneb is the way
+to replace one.
 
 ## Pick the lightest thing that works
 

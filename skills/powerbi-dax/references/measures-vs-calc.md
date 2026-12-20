@@ -21,8 +21,10 @@ Evaluated once per row during refresh, in row context, and stored.
 - A sort column cannot read the column it sorts. A calculated `State Order` computed from `State`,
   set as the `sortByColumn` of `State`, failed the refresh with "A circular dependency was
   detected". Repeat the logic from the source columns, or build the order upstream in M.
-- Stored is the default. The April 2026 preview column property Expression Context, set to User
-  Context, makes a column that is not stored and runs at query time, so it costs speed instead.
+- Stored is the default. The column property Expression Context (preview April 2026, GA December
+  2026), set to User Context, makes a column that is not stored and runs at query time, so it
+  costs speed instead. It can read USERCULTURE, USERPRINCIPALNAME or CUSTOMDATA, which suits one
+  column of translated labels, and it respects RLS and OLS.
 
 ## Calculated table
 

@@ -15,7 +15,7 @@ description: >-
 
 # Power BI build playbook
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 The order to build a Power BI model and report in, and which skill owns each phase. Several
 decisions are cheap before the first table loads and expensive afterwards, and two are one way

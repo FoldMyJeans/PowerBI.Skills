@@ -63,8 +63,8 @@ ProjectName.Report/
    highest version present. `layout-and-schema-versions.md` has the URLs and the scan command.
 4. Check the formatting names you write (everything under `objects` and
    `visualContainerObjects`) against the report theme schema for the installed Desktop version
-   (`reportThemeSchema-<version>.json` in microsoft/powerbi-desktop-samples, for example 2.159 for
-   October 2026). Its per visual definitions (named like `visual-listSlicer`, confirm in the file)
+   (`reportThemeSchema-<version>.json` in microsoft/powerbi-desktop-samples, for example 2.160 for
+   November 2026). Its per visual definitions (named like `visual-listSlicer`, confirm in the file)
    list every card, property and enum value, so a misspelled name or a value from memory shows up
    before Desktop ignores it in silence. The schema does not cover `query`, `filterConfig` or sync
    groups. Write the new folders and files.

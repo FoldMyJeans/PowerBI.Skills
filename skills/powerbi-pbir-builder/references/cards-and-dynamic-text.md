@@ -75,6 +75,13 @@ value.
 - Per tile number formatting: a second `value` entry selected by the measure's `queryRef`, for
   example `"selector": { "metadata": "Sum(fact_effort.Effort (Hours))" }`, carrying
   `labelDisplayUnits` and `labelPrecision`.
+- A trend chart inside the card (preview, November 2026): a field in the Trend axis (Preview) well.
+  Schema 2.160 names the objects `trendVisualLibrary` (`chartType` `'line'`, `'column'`, `'bar'` or
+  `'map'`, `chartMeasure`, legend), `lineTrendVisual`, `barColumnTrendVisual`,
+  `cartesianTrendVisual` and `shapeMapTrendVisual`. The role name is not in the schema, so add the
+  field in Desktop and read it back.
+- More than one category: Category header, Layout, Concatenate labels (December 2026). Off shows
+  only the first category's label, so a sort key added as the second category stays hidden.
 - `layout.rectangleRoundedCurve` does nothing once `shapeCustomRectangle` is present. If both
   appear with different values, the `shapeCustomRectangle` one wins and the other is leftover.
 

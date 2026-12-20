@@ -58,7 +58,7 @@ ABCSales.Report/                   the report
 2. Close Power BI Desktop before you edit. Desktop rewrites the TMDL from memory when it saves or
    applies, so an edit made while it is open is overwritten.
 
-   The preview switch "Detect and reload external PBIP changes" (August 2026) shows an Apply
+   The switch "Detect and reload external PBIP changes" (preview August 2026, GA December 2026) shows an Apply
    external changes banner after an outside save. It does not change the rule. Applying reloads
    the whole report or model, discards unsaved Desktop edits, and resets filters. While it is on
    you may not edit `definition.pbir`, `report.json`, `mobileState.json` or

@@ -55,7 +55,7 @@ A value against a goal with a trend behind it, for one tracked metric with a tar
 
 ## Q&A visual (do not invest here)
 
-Pro safe today, but retiring around December 2026, replaced by Copilot. Do not build new reports
+Pro safe today, but retiring in February 2027 (moved from December 2026), replaced by Copilot. Do not build new reports
 around it. For guided exploration use the decomposition tree.
 
 ## Smart narrative
@@ -73,7 +73,7 @@ around it. For guided exploration use the decomposition tree.
 | Native small multiples | Yes | No |
 | New Card visual (`cardVisual`) | Yes | No |
 | KPI visual | Yes | No |
-| Q&A visual | Yes, but retiring around Dec 2026 | No |
+| Q&A visual | Yes, but retiring February 2027 | No |
 | Smart narrative, Custom mode | Yes | No |
 | Smart narrative, Copilot authored | No | Yes |
 | Any Copilot feature | No | Yes |

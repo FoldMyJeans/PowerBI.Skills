@@ -24,9 +24,12 @@ One required key, `name`. Any slot left out keeps the base theme's default.
 3. Text classes. Set the four primary classes under `textClasses` and the rest inherit. Each takes
    `fontFace`, `fontSize`, `color`.
    - `callout`: card data labels and KPI indicators (the big number).
-   - `title`: axis and visual titles.
+   - `title`: axis titles, small multiple titles and slicer headers. Visual titles have their own
+     class, `largeTitle`, which the Theme pane shows as Large title since December 2026. Set both
+     to keep visual titles larger than axis titles.
    - `header`: tab and matrix style headers.
-   - `label`: table and matrix values and general text.
+   - `label`: table and matrix values and general text (the Theme pane's General, renamed Label in
+     December 2026).
 4. Visual styles. Per visual defaults under `visualStyles`, which turns a color swap into a design
    system. Set only what you want to change. A rule can target one visual type by name, not just
    `*`. For example a rounded border on every visual, off for images so a logo has no box:
@@ -38,6 +41,15 @@ One required key, `name`. Any slot left out keeps the base theme's default.
    }
    ```
 
+- Style presets live in the theme (GA November 2026). Format one visual, then in the Format visual
+  pane name it under Save current formatting as and Add style preset, or update Base, which every
+  preset of that visual type inherits. Since December 2026 Update style preset and Remove style
+  preset sit under the Preset dropdown. A preset set as default restyles visuals that use the
+  default. Reset all style settings to default clears manual overrides only and keeps conditional
+  formatting, actions and data bound elements. Export the theme to reuse presets in another report.
+- Bars and columns take square, rounded or snipped corners (December 2026, Bars or Columns, Shape)
+  on bar, column, waterfall and ribbon charts. No published theme schema carries the property yet,
+  so set it in Desktop and read the name back before writing it in a theme.
 - A theme cannot hold conditional formatting rules. It sets the gradient colors, the rule is
   applied per visual.
 - Since March 2026 a fill can name a structural color instead of a hex,

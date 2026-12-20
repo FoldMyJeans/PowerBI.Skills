@@ -14,7 +14,7 @@ description: >-
 
 # Power BI documentation repo
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Turn a finished Power BI model into a redacted, shareable git repo: a knowledgebase that explains
 the model, a reference dump of the real M and DAX by layer, and a README that reads like a

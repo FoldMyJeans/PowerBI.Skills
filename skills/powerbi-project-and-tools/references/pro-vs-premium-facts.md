@@ -18,11 +18,14 @@ the linked Microsoft docs over memory or old blog posts, and check it against ea
   wipes the partitions, and the metadata only way round that is Premium. See
   `incremental-refresh.md` in the `powerbi-data-and-refresh` skill.
 - Web modeling on a published model (2026). See below.
+- Opening a pbix stored in OneDrive or SharePoint in the browser, and open, save and share from
+  Desktop to those locations (GA November 2026). Viewing in the browser needs Pro, PPU or E5 and
+  read access to the file. Both are tenant settings, on by default.
 
 ## Web modeling on Pro
 
 The Service's web modeling edits a published model in a Pro workspace, and through 2026 it grew to
-cover relationships, DAX, Model Options, TMDL view on the web (preview), DirectQuery and composite storage modes, and a refresh of
+cover relationships, DAX, Model Options, TMDL view on the web (GA December 2026), DirectQuery and composite storage modes, and a refresh of
 one table or of data only.
 
 - It needs Write on the model and the tenant setting for editing models in the Service.
@@ -109,9 +112,13 @@ These run in the Power BI engine on the local model, not in Copilot, so they are
 - Native small multiples: Pro. A formatting toggle on the cartesian charts, not a separate visual.
 - The new card visual (`cardVisual`, general availability November 2025, replaces the old Card
   and Multi-row card) and the KPI visual: Pro.
-- Q&A visual: deprecated in January 2026 and retiring in December 2026, replaced by Copilot,
-  which Pro does not get. Do not build new work on it. Narrative values built with Q&A became read
-  only in September 2026.
+- Q&A visual: deprecated in January 2026 and retiring in February 2027 (moved from December 2026,
+  per the December 2026 feature summary), replaced by Copilot, which Pro does not get. Do not build
+  new work on it. Narrative values built with Q&A became read only in September 2026.
+- R and Python visuals, including R powered custom visuals: retiring May 2027. After that they stop
+  rendering in the Service, old reports included, and new Desktop builds drop them. Python or R in
+  Power Query is not affected. Find them by `visualType` `scriptVisual` (R) and `pythonVisual` in a
+  PBIP. No in place migration exists, so rebuild with a core visual, Deneb, or a custom visual.
 - Smart narrative: Custom mode (you author the dynamic text) is Pro. Copilot authored narrative
   needs Fabric or Premium.
 
@@ -125,5 +132,8 @@ The `powerbi-report-design` skill has the how-to and a Pro vs Fabric table for t
 - Large semantic models (Premium): https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models
 - Semantic model connectivity with the XMLA endpoint: https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools
 - Dataflows considerations and limitations (Gen1 legacy): https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-features-limitations
+- Retirement of R and Python visuals (November 2026): https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/announcing-the-retirement-of-r-and-python-visuals-in-power-bi/5400748
+- Power BI December 2026 feature summary: https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242
+- Power BI November 2026 feature summary: https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-november-2026-feature-summary/5414287
 - Differences between Dataflow Gen1 and Gen2: https://learn.microsoft.com/en-us/fabric/data-factory/dataflows-gen2-overview
 - Trigger dataflows and semantic models in sequence: https://learn.microsoft.com/en-us/power-query/dataflows/trigger-dataflows-and-power-bi-dataset-sequentially

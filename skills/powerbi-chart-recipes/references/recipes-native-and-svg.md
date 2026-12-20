@@ -235,8 +235,8 @@ Paste `theme-colours.dax`. Then bind colours to the measures:
 - A `dataPoint.fill` with no selector was ignored on a line chart. It needs the `metadata` selector.
   Since July 2026 a line chart with a Legend field also takes fx on series colours, which can read the
   same colour measure.
-- Since October 2026 `plotArea.color` takes fx (with `colorTransparency`) on bar, column, line, area,
-  combo, ribbon, waterfall and scatter, so a chart's plot area can bind to the same measures.
+- Since October 2026 the plot area fill takes fx (`plotArea.backgroundColor` in schema 2.160) on bar,
+  column, line, area, combo, ribbon, waterfall and scatter, so it can bind to the same measures.
 - Every colour in every visual needs binding. That is the cost, so build this only if a wall screen
   will really use it.
 - If the wall screen only ever shows dark, a copy of the report on a dark theme is far cheaper. Desktop

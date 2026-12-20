@@ -16,7 +16,7 @@ description: >-
 
 # Power BI report design
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 The report layer: page layout, chart choice, color and theme, slicers and navigation,
 accessibility. The judgement rules live in `references/design-principles.md`, the default theme in
@@ -94,8 +94,8 @@ Low value AI, key influencers, small multiples, the new card, the KPI visual), b
 runs in the engine, not Copilot. Smart narrative in Custom mode and the free theme generators
 (themes.powerbi.tips, bibb.pro) are Pro safe. Needs Fabric or Premium: Copilot and any Copilot
 authored narrative, applying a theme to a published dataset over XMLA, and theme extraction
-through Semantic Link Labs (a Fabric notebook). The Q&A visual is Pro safe but retiring around
-December 2026, so do not build new reports around it. See `references/analytical-visuals.md`.
+through Semantic Link Labs (a Fabric notebook). The Q&A visual is Pro safe but retiring in
+February 2027, so do not build new reports around it. See `references/analytical-visuals.md`.
 
 ## Beyond native charts
 

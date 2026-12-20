@@ -15,7 +15,7 @@ description: >-
 
 # Power BI DAX
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Measures, the measure versus calculated column or table choice, and reusable patterns, on Power BI
 Pro. For the model shape a calculation needs (star schema, the Date table, the _Measures table) use
