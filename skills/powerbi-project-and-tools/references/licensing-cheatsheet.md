@@ -13,7 +13,7 @@ and is the file to check against each month's release.
 | Manage refresh partitions over XMLA (custom incremental partitions) | No | Yes |
 | XMLA endpoint on a published dataset (read or write) | No | Yes |
 | Edit a published dataset with an external tool | No | Yes |
-| Edit a published dataset in the browser (web modeling, TMDL view on the web in preview) | Yes | Yes |
+| Edit a published dataset in the browser (web modeling, TMDL view on the web) | Yes | Yes |
 | Copilot, Direct Lake, Fabric Apps, translytical task flows | No | Fabric or Premium capacity |
 | Dataflow Gen1 | Yes, legacy and unreliable if mixed into a scheduled model | Yes |
 | Dataflow Gen2, enhanced compute, computed entities | No | Needs Fabric or Premium |

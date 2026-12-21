@@ -111,11 +111,13 @@ width budget are in `tables-and-matrix.md` in the `powerbi-report-design` skill.
 
 ## Chart properties added in 2026
 
-Names from the report theme schema (2.159, October 2026). Set one in Desktop and read the file back
+Names from the report theme schema (2.160, November 2026). Set one in Desktop and read the file back
 before writing it into many visuals.
 
-- `plotArea.color` (fx capable) and `colorTransparency`: a fill behind the plot on bar, column,
-  line, area, combo, ribbon, waterfall and scatter charts.
+- `plotArea.backgroundColor` (fx capable) and `backgroundColorTransparency`: a fill behind the plot
+  on bar, column, line, area, combo, ribbon, waterfall and scatter charts. Schema 2.159 (October)
+  called them `color` and `colorTransparency`, so a file from an October Desktop may carry the old
+  names.
 - `valueAxis.roundRange` false: the axis starts flush with the data, and data labels no longer
   stretch it.
 - `categoryAxis.outerPadding`: space at the chart edges, as a percent of a category.

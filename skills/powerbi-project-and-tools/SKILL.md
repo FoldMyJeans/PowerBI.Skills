@@ -16,7 +16,7 @@ description: >-
 
 # Power BI project and tools
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 The pbip and TMDL files, the free external tools around a Pro model, and the license line. The
 license facts live in `references/pro-vs-premium-facts.md`.

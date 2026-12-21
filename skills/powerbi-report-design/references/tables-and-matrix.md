@@ -25,13 +25,18 @@ Format, Row headers, Layout (or the older Row headers, Stepped layout toggle).
 Keep expand and collapse on for a hierarchy, so a reader drills only into the branch they care
 about. The icons are Format, Row headers, +/- icons, and since August 2026 Column headers has its
 own +/- icons. Auto expand (Row headers and Column headers, June 2026) opens new levels as they are
-added. Row headers are frozen by default, with a Layout, Freeze toggle (August 2026).
+added. Row headers are frozen by default, with a Layout, Freeze toggle (August 2026). Since
+December 2026 each +/- icons section has Align with text, which keeps a larger icon beside a
+centred or right aligned header label.
 
 ## Subtotals and grand totals
 
 - Per level, not all or nothing. Format, Subtotals, then the per row level and per column level
   switches.
 - Above or below the group. In Compact they land on the parent row.
+- Totals first (December 2026). Position under Column subtotals and Column grand total takes left
+  or right, and under Row grand total top or bottom. Row subtotals already took top or bottom. Put
+  the total first on a wide or long matrix so the reader sees it without scrolling.
 - Turn the grand total off when a total makes no sense (an average of averages, a ratio that does
   not sum).
 - A total re-evaluates the measure in its own filter context, it does not add the visible rows. A
@@ -87,6 +92,8 @@ visual or model objects.
   conditional format on the same cells, the grid turns muddy. Pick one.
 - Vertical gridlines off, horizontal ones light. Numbers right aligned with tabular figures, text
   left aligned. A quiet header band.
+- A table can carry a Sort action button (December 2026, Format, General, Action buttons). Readers
+  set several sort fields and their order in a dialog, which a header click cannot do.
 - Sort by a value column for a ranking. Use Sort by column in the model when text must sort by a
   hidden key (month name by month number).
 

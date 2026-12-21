@@ -19,7 +19,7 @@ description: >-
 How data gets into the model, and why refresh is fast, slow, or failing, on Power BI Pro. License
 facts live in `pro-vs-premium-facts.md` in the `powerbi-project-and-tools` skill.
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Star schema and relationships are `powerbi-modeling`. DAX is `powerbi-dax`. The pbip and TMDL
 files and external tools are `powerbi-project-and-tools`.

@@ -15,7 +15,7 @@ description: >-
 
 # Power BI PBIR builder
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Write pages and visuals straight into an existing PBIP's `.Report\definition` folder. Worth it
 for many similar visuals (a row of KPI cards, a page per region) or a layout you script once.

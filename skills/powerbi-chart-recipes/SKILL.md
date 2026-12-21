@@ -16,7 +16,7 @@ description: >-
 
 # Power BI chart recipes
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 Charts to build on demand. A recipe here is an option, not a requirement. Check `visual-decisions.md`
 in `powerbi-report-design`, then agree the chart with the report owner.
@@ -55,7 +55,9 @@ in `powerbi-report-design`, then agree the chart with the report owner.
 - Test publish to My workspace the first time a report takes Deneb. That step has not been run here.
 - Check native first. 2026 releases added options that cover part of some recipes: plot area fill
   with fx (October), series colour fx on line charts with a legend (July), sentence format tooltips
-  (June), donut centre value (August), and a Gantt chart (preview, October). The design side is in
+  (June), donut centre value (August), a Gantt chart (preview, October), a line, bar, column or
+  shape map trend inside the card visual (preview, November), and rounded or snipped bar and column
+  corners (December). The design side is in
   `powerbi-report-design`, and the JSON names, including the donut and Gantt, are in
   `powerbi-pbir-builder`.
 

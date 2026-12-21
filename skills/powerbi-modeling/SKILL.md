@@ -20,7 +20,7 @@ description: >-
 The model layer: table shape, relationships, and where measures and names live, on Power BI Pro.
 License facts live in `pro-vs-premium-facts.md` in the `powerbi-project-and-tools` skill.
 
-Checked against Power BI releases through October 2026.
+Checked against Power BI releases through December 2026.
 
 M, Power Query, and refresh are `powerbi-data-and-refresh`. DAX logic is `powerbi-dax`. Page
 layout and visuals are `powerbi-report-design`. The pbip and TMDL files and external tools are

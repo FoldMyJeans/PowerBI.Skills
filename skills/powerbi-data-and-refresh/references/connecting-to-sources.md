@@ -185,7 +185,10 @@ dates, thresholds, the relative path when one host serves several tables, and `R
 
 The exception: a parameter in the first argument to `Web.Contents`, or concatenated into the URL,
 fails in the Service because the host cannot be resolved without running the query. It fails at
-scheduled refresh, not in Desktop, so you will not see it while building. To swap environments,
+scheduled refresh, not in Desktop, so you will not see it while building. The new Power Query
+editor's dynamic URL field for OData and Web (preview, December 2026) combines fixed text with
+parameters. Read the M it writes: a parameter that lands in the first argument fails the same way,
+so keep the host as fixed text and put the parameter in the path. To swap environments,
 branch across whole literal calls:
 
 ```m

@@ -1,12 +1,13 @@
 # List slicer in dropdown mode
 
-`listSlicer` with `data.dropdownMode` true (October 2026, preview, Pro). It is the only slicer
+`listSlicer` with `data.dropdownMode` true (October 2026, GA November 2026, Pro). It is the only slicer
 with a setting for the size of the open list, `dropdownMenu.width` and `dropdownMenu.maxHeight`,
 so a narrow box can open a wide list and long names read in full. The classic slicer's open list
 is always as wide as its box. Microsoft gives no range or default for either size.
 
 Other objects in theme schema 2.159: `pills` (the removable selections), `search`, and
-`selectedOnly` (Show selected first, also on the button slicer).
+`selectedOnly` (Show selected first, also on the button slicer). Schema 2.160 adds
+`selectionBox.singleLine`: false lets pills fill the box before they fold into a count pill.
 
 This is one styled option, not a required look. It was built to sit beside classic dropdowns and
 look the same. The template below is the shape a script wrote into a whole report of slicers on

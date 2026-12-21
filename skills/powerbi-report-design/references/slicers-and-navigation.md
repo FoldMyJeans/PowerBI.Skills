@@ -14,7 +14,7 @@ How to let people filter and move through a report without clutter. The rules of
 - Date hierarchy. The default convention for a date filter: one slicer on a Year, Quarter, Month
   hierarchy, not separate Year and Month slicers, displayed as MMM yyyy ("Jan 2026").
 
-The slicer family, as of November 2026:
+The slicer family, as of December 2026:
 
 - Classic slicer. List, Dropdown, Between, Relative date, Date picker and Tile styles. Its open
   dropdown list is always exactly as wide as the box, with no setting to change that. Its Dropdown
@@ -24,8 +24,10 @@ The slicer family, as of November 2026:
   and selected states, images per button, and paging arrows when values overflow. For a small,
   always visible choice, and for a picker that shows the latest few periods with an arrow to older
   ones.
-- List slicer, still preview. Its dropdown mode (October 2026, also preview) has a configurable
-  open list width and height, removable selection pills, search, and Show selected first. The only
+- List slicer, GA since November 2026 with its dropdown mode. The dropdown has a configurable
+  open list width and height, removable selection pills, search, and Show selected first. Turn off
+  Selection box, Layout, Single line to let the pills fill the box before they fold into a count
+  pill. The only
   way to open a wide list from a narrow box, so long names read in full. Render it under the
   report's own base theme before converting a page of slicers. It takes hierarchy fields. Size the
   open list to the longest value or to the typical entry, and take its font sizes from the theme's
@@ -38,7 +40,16 @@ The slicer family, as of November 2026:
   values was rebuilt on every other slicer change and made slicers feel slow in the Service.
   Check `DISTINCTCOUNT` per slicer field first. Setup is in `slicer-templates.md` in the
   `powerbi-pbir-builder` skill.
-- Date picker, GA since August 2026, for a single date or a range from a calendar.
+- Date picker, GA since August 2026, for a single date or a range from a calendar. Since November
+  2026 a date column dropped on a new slicer starts in Date picker mode. Existing slicers keep
+  their style.
+- Shift click selects a range (December 2026) in the classic slicer's list, dropdown and hierarchy
+  styles, the list slicer, the button slicer and the Filters pane basic filter. It does not work
+  while Show selected first is on.
+
+A custom theme can set the slicer mode (November 2026), so a report can default every new slicer to
+Dropdown. A mode the column cannot take falls back to one it can. Existing slicers pick the theme
+mode up only after Reset to default.
 
 There is no slicer style gallery. Style per visual or through the theme, and render a page to check
 the theme took.
@@ -102,6 +113,10 @@ tab order. See `accessibility.md`.
 - Lock a filter the user must not change, hide one only the author needs, hide fields you do not
   want exposed.
 - Default state. A summary page often opens collapsed, an analysis page expanded.
+- The Filter action button (GA on any visual, December 2026) shows a visual's own filter cards in an
+  overlay on the visual, with a count of active filters. Turn on Format, General, Action buttons.
+  It works with the Filters pane hidden, so readers can filter one visual without seeing the pane.
+  Page and report filters stay in the pane.
 - Apply all filters gives a single Apply button, so the report re-queries once instead of on every
   click. Helps most on a slow or wide model.
 

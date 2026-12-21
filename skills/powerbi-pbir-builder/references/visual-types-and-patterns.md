@@ -32,7 +32,7 @@ like a data problem. For a no row, build the visual in Desktop once, save, and r
 | Image | `image` | none, the source is a formatting object, see below | yes |
 | Scatter | `scatterChart` | `Category`, `X`, `Y`, `Size` (optional) | no |
 | Waterfall | `waterfallChart` | `Category`, `Y`, `Breakdown` (optional) | yes for `Category` and `Y`. `Breakdown` not yet seen in a saved file |
-| Gantt (preview, October 2026) | `ganttChart` | Task label, Start, End, progress measure, up to three category levels. Role names not documented | no |
+| Gantt (preview, October 2026) | `ganttChart` | Task label, Start, End, progress measure, up to five category levels (three before December 2026). Role names not documented | no |
 | Shape map (GA June 2026) | `shapeMap` | Location and a value. Role names not documented | no |
 
 2026 notes on the catalog: the donut takes a centre value (`centerValue`, `value`, `label`,
